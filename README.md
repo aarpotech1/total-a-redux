@@ -1202,7 +1202,7 @@ task coverage     # generate coverage.html
 Many tests require a copy of the Total Annihilation game assets. You need:
 
 1. **Original game installation** — from GOG, Steam, or original CD media (version 3.1c recommended)
-2. **Flattened (unpacked) assets** — extracted from the HPI/UFO/CCX archives
+2. **Flattened (unpacked) assets** — extracted from the HPI/UFO/CCX archives with the [Unpack Game Files](#kbot-hpi--archive-files) commands (`kbot hpi extract`)
 
 Use `kbot mount flatten` to extract the packed archives into a flat directory:
 
