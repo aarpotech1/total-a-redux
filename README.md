@@ -17,6 +17,10 @@ A toolkit for working with Total Annihilation game assets. KBot provides a unifi
 go install github.com/coreprime/kbot/cmd/kbot@latest
 ```
 
+> `go install` embeds no Studio web bundle (that is built by the source build
+> below and embedded via `go:embed`), so `kbot studio` shows no UI in a plain
+> `go install` binary.
+
 Or build from source:
 
 ```bash
@@ -24,6 +28,32 @@ git clone https://github.com/coreprime/kbot.git
 cd kbot
 task build        # builds the Studio web assets and kbot binary
 task install      # installs kbot to $GOPATH/bin
+```
+
+Or with the installer script, which builds from source and keeps itself up to
+date (requires git, Go, and Node/npm for the Studio bundle):
+
+```bash
+git clone https://github.com/coreprime/kbot.git
+cd kbot
+sh install.sh install               # build + install to ~/.local/bin
+sh install.sh install --auto-update # also schedule a daily background update
+sh install.sh update                # fetch main, rebuild only when it moved
+sh install.sh uninstall --auto-update --purge
+```
+
+The script keeps its source checkout and build in `~/.kbot` (`KBOT_HOME`),
+installs to `$HOME/.local/bin` (`/usr/local/bin` as root, `KBOT_BIN_DIR` to
+override), stamps the installed revision, and skips the rebuild when `main`
+has not moved. Scheduled updates run `sh install.sh update --quiet` daily via
+launchd on macOS, a systemd user timer on Linux, or cron, and log to
+`~/.kbot/update.log`. To build from a fork instead of upstream, set
+`KBOT_REPO_URL` before installing.
+
+Homebrew (always builds the latest `main` from source, Go + Node required):
+
+```bash
+brew install ./Formula/kbot.rb
 ```
 
 ## Getting Started
